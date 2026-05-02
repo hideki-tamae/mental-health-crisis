@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
 
 const linksResources = [
@@ -16,7 +16,7 @@ const linksProjects = [
   { name: "事業計画", url: "https://tinyteamai-8r8mfnf4.manus.space" }
 ];
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -24,7 +24,8 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
+// 型を明示することでTypeScriptの推論エラー(Failed to type check)を完全に防ぐ
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
@@ -34,11 +35,11 @@ export default function Footer() {
     <footer className="relative border-t border-slate-800 bg-slate-900/80 backdrop-blur-xl overflow-hidden mt-12 pb-8">
       {/* Subtle top gradient line */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
-      
+
       <div className="max-w-6xl mx-auto px-6 pt-20 pb-10 relative z-10">
-        
+
         {/* Top Copyright Note */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -50,7 +51,7 @@ export default function Footer() {
         </motion.div>
 
         {/* 3 Columns */}
-        <motion.div 
+        <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -63,7 +64,7 @@ export default function Footer() {
             <ul className="space-y-4">
               {linksResources.map((item, idx) => (
                 <li key={idx}>
-                  <motion.a 
+                  <motion.a
                     href="#"
                     whileHover={{ x: 5, color: "#cbd5e1" }}
                     className="text-slate-400 hover:text-slate-300 transition-colors flex items-center gap-2"
@@ -82,7 +83,7 @@ export default function Footer() {
             <ul className="space-y-4">
               {linksProjects.map((project, idx) => (
                 <li key={idx}>
-                  <motion.a 
+                  <motion.a
                     href={project.url}
                     target="_blank"
                     rel="noreferrer noopener"
@@ -105,7 +106,11 @@ export default function Footer() {
             <p className="text-slate-300 text-sm leading-relaxed font-medium">
               既得権益をバイパスして人の回復を価値化する新しい経済システム。
             </p>
-            <motion.button 
+            {/* buttonをaタグに変更し、noteメンバーシップの公開URLへの導線を確保 */}
+            <motion.a
+              href="https://note.com/liberalarts_ai/membership"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="mt-4 group relative px-6 py-3 bg-slate-100 text-slate-900 rounded-xl font-bold text-sm overflow-hidden flex items-center gap-2 w-full justify-center shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] transition-shadow"
@@ -113,12 +118,12 @@ export default function Footer() {
               <div className="absolute inset-0 bg-gradient-to-r from-emerald-300 to-cyan-300 opacity-0 group-hover:opacity-100 transition-opacity" />
               <span className="relative z-10 transition-colors group-hover:text-slate-900">詳細を見る</span>
               <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform group-hover:text-slate-900" />
-            </motion.button>
+            </motion.a>
           </motion.div>
         </motion.div>
 
         {/* Bottom Section */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
